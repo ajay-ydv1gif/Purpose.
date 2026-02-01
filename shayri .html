@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cutest Shayri 💖</title>
+    <!-- Importing cute fonts from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        /* General Page Styles */
+        body {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(120deg, #fccb90 0%, #d57eeb 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #5e3c58;
+        }
+
+        /* Main Card Container */
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            width: 90%;
+            max-width: 500px;
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+            margin: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative top blob */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 150px;
+            height: 150px;
+            background: #ffd1dc;
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        /* Header Title */
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.5rem;
+            color: #ff6b81;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 0px #ffe0e9;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Video Container (Responsive & Clean Look) */
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 177.77%; /* Aspect ratio for Shorts (9:16 approx) */
+            margin-bottom: 25px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 5px solid #ffe0e9;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            background-color: #000;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Custom Play Button Overlay */
+        .play-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .play-overlay:hover {
+            background: rgba(0,0,0,0.4);
+        }
+
+        .play-btn {
+            width: 70px;
+            height: 70px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            color: #ff6b81;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .play-overlay:hover .play-btn {
+            transform: scale(1.1);
+        }
+
+        /* Hide overlay when video is playing */
+        .video-wrapper.playing .play-overlay {
+            display: none;
+        }
+
+        /* Shayari Text Box */
+        .shayari-box {
+            background-color: #fff0f5;
+            border: 2px dashed #ff9ff3;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .shayari-text {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #6c5ce7;
+            line-height: 1.4;
+        }
+
+        /* Button Styles */
+        .btn {
+            background: linear-gradient(45deg, #ff9ff3, #ff6b81);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(255, 107, 129, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 129, 0.6);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 15px;
+            font-size: 0.8rem;
+            color: #a29bfe;
+        }
+
+        /* Animation for text change */
+        .fade-in {
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Floating hearts decoration */
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            display: inline-block;
+            opacity: 0.3;
+            animation: float 10s infinite ease-in-out;
+            font-size: 20px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Hearts Background -->
+    <div class="hearts">
+        <span class="heart" style="left: 10%; animation-delay: 0s;">💖</span>
+        <span class="heart" style="left: 20%; animation-delay: 2s;">💕</span>
+        <span class="heart" style="left: 30%; animation-delay: 4s;">💗</span>
+        <span class="heart" style="left: 40%; animation-delay: 1s;">💖</span>
+        <span class="heart" style="left: 50%; animation-delay: 3s;">💕</span>
+        <span class="heart" style="left: 60%; animation-delay: 5s;">💗</span>
+        <span class="heart" style="left: 70%; animation-delay: 2s;">💖</span>
+        <span class="heart" style="left: 80%; animation-delay: 4s;">💕</span>
+        <span class="heart" style="left: 90%; animation-delay: 1s;">💗</span>
+    </div>
+
+    <div class="container">
+        <h1>My Heart 💕</h1>
+        
+        <!-- Video Container with Custom Play Button -->
+        <div class="video-wrapper" id="videoContainer">
+            <!-- Custom Play Button Overlay -->
+            <div class="play-overlay" onclick="playVideo()">
+                <div class="play-btn">▶</div>
+            </div>
+            
+            <!-- Embedded YouTube Video (Autoplay OFF, Clean Embed) -->
+            <iframe 
+                id="videoFrame"
+                src="https://www.youtube.com/embed/WxOonkiIaSM?rel=0&modestbranding=1&iv_load_policy=3" 
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <!-- Shayari Text Area -->
+        <div class="shayari-box">
+            <p class="shayari-text" id="shayari-content">
+                " Tumhaari muskaan dekhe bina din nahi beeta, <br> itna pyaar  hai ki aage aur hai aage dekhyea  "
+            </p>
+        </div>
+
+        <button class="btn" onclick="changeShayari()">Next Shayri ✨</button>
+        
+        <div class="footer">Made with 💖 for you</div>
+    </div>
+
+    <script>
+        // Function to play video when user clicks play button
+        function playVideo() {
+            const videoContainer = document.getElementById('videoContainer');
+            const iframe = document.getElementById('videoFrame');
+            
+            // Add playing class to hide overlay
+            videoContainer.classList.add('playing');
+            
+            // Update src to autoplay when user clicks
+            let currentSrc = iframe.src;
+            if (!currentSrc.includes('autoplay=1')) {
+                iframe.src = currentSrc + "&autoplay=1";
+            }
+        }
+
+        // List of cute shayaris
+        const shayaris = [
+            "Dil ki dhadkanon mein bas ek naam rehta hai, <br> Woh naam hai 'Tera', koi paigham rehta hai. ❤️",
+            "Tum sochti kya ho, haath jod ke baith jaati hoon, <br> Bas tumhaari tasveer dil mein bana leti hoon. 🌸",
+            "Pyaar mein itna doob jaayein ki <br> paani bhi na dikhe, bas tum hi dikho. 💙",
+            "Ek chhotu si siwish: <br> Hamesha muskurao, kyuki tumhaari muskaan duniya roshan karti hai. ☀️",
+            "Tuje dekh ke dil yeh kehta hai, <br> 'Chal, aur kya chahiye?' 🥰",
+            "Tum meri zindgi ka sabse pyara hissa ho, <br> Bina tumke adhoora hoon, bina tumke khali hoon. 💔➡️❤️",
+            "Jab bhi tu hashti hai, lagta hai <br> phool khil gaye hain. 🌺",
+            "Mere saath wale pal hamesha <br> duniya se achhe lagte hain. 🥰",
+            "Tu na soch bohot, bas thoda aur pyaar kar, <br> baaki sab theek ho jayega. 💪",
+            "Tujhse baat karke hi din accha lagta hai, <br> itna asaan hai mera jeevan safal karna. 🌟",
+            "Har subah meri dua hoti hai <br> ki tum hamesha khush rho. 🌞",
+            "Tumhare bina adhoora hoon, <br> tumhare saath poora hoon. 💝",
+            "Jab tum hoti ho tab lagta hai <br> duniya sabse achhi hai. 🌍✨",
+            "Mere dil ki har dhadkan tumhaari hai, <br> bina tumke kuch bhi nahi hai. 🎵"
+        ];
+
+        let currentIndex = 0;
+
+        function changeShayari() {
+            const contentDiv = document.getElementById('shayari-content');
+            
+            // Remove animation class to reset it
+            contentDiv.classList.remove('fade-in');
+            
+            // Trigger reflow to restart animation
+            void contentDiv.offsetWidth;
+
+            // Change text
+            currentIndex = Math.floor(Math.random() * shayaris.length);
+            contentDiv.innerHTML = shayaris[currentIndex];
+
+            // Add animation class
+            contentDiv.classList.add('fade-in');
+        }
+    </script>
+
+</body>
+</html>
